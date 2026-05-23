@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calendar Viewer</title>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+font-family:Segoe UI;
+padding:40px;
+}
+
+.container{
+max-width:1000px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+h1,h2{
+text-align:center;
+}
+
+input{
+padding:12px;
+margin:10px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+button{
+padding:12px 20px;
+background:#4facfe;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2c8ef4;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th{
+background:#4facfe;
+color:white;
+padding:15px;
+}
+
+td{
+border:1px solid #ddd;
+height:110px;
+vertical-align:top;
+padding:6px;
+font-size:15px;
+}
+
+.day-number{
+font-weight:bold;
+font-size:18px;
+margin-bottom:5px;
+}
+
+.event{
+background:#4facfe;
+color:white;
+padding:3px 6px;
+border-radius:5px;
+font-size:11px;
+margin-top:4px;
+display:block;
+text-align:left;
+}
+
+.back{
+display:inline-block;
+margin-top:20px;
+background:#4facfe;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:10px;
+}
+
+.back:hover{
+background:#2c8ef4;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📆 Calendar Viewer</h1>
+
+<form method="POST">
+
+<center>
+
+<input
+type="number"
+name="year"
+placeholder="Year (YYYY)"
+min="1000"
+max="9999"
+required>
+
+<input
+type="number"
+name="month"
+placeholder="Month (1-12)"
+min="1"
+max="12"
+required>
+
+<button type="submit">
+Show Calendar
+</button>
+
+</center>
+
+</form>
+
+{% if calendar_data %}
+
+<h2>
+📅 {{ calendar_data.month_name }}
+{{ calendar_data.year }}
+</h2>
+
+<table>
+
+<tr>
+<th>Mon</th>
+<th>Tue</th>
+<th>Wed</th>
+<th>Thu</th>
+<th>Fri</th>
+<th>Sat</th>
+<th>Sun</th>
+</tr>
+
+{% for week in calendar_data.weeks %}
+
+<tr>
+
+{% for day in week %}
+
+{% if day == 0 %}
+
+<td></td>
+
+{% else %}
+
+{% set current_date =
+"%04d-%02d-%02d"|format(
+calendar_data.year,
+calendar_data.month,
+day
+)
+%}
+
+<td>
+
+<div class="day-number">
+{{ day }}
+</div>
+
+{% if current_date in calendar_data.events %}
+
+{% for event in calendar_data.events[current_date] %}
+
+<span class="event">
+{{ event }}
+</span>
+
+{% endfor %}
+
+{% endif %}
+
+</td>
+
+{% endif %}
+
+{% endfor %}
+
+</tr>
+
+{% endfor %}
+
+</table>
+
+{% endif %}
+
+<a href="/" class="back">
+⬅ Back to Home
+</a>
+
+</div>
+
+</body>
+</html>

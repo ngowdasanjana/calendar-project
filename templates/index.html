@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Calendar of Events</title>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+font-family:Segoe UI;
+padding:40px;
+}
+
+.container{
+max-width:900px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+h1{
+text-align:center;
+color:#333;
+}
+
+.info{
+text-align:center;
+margin-top:15px;
+margin-bottom:20px;
+}
+
+.today{
+font-size:18px;
+color:#666;
+margin-bottom:10px;
+}
+
+.counter{
+color:#4facfe;
+font-size:22px;
+font-weight:bold;
+}
+
+.buttons{
+text-align:center;
+margin:20px 0;
+}
+
+.btn{
+display:inline-block;
+margin:5px;
+padding:12px 20px;
+background:#4facfe;
+color:white;
+text-decoration:none;
+border-radius:10px;
+font-weight:bold;
+}
+
+.btn:hover{
+background:#2c8ef4;
+}
+
+.event-card{
+background:#f8f9fa;
+padding:15px;
+margin-top:15px;
+border-left:5px solid #4facfe;
+border-radius:10px;
+}
+
+.date{
+color:#4facfe;
+font-weight:bold;
+margin-bottom:10px;
+}
+
+ul{
+list-style:none;
+padding-left:0;
+}
+
+li{
+padding:8px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.delete{
+color:red;
+text-decoration:none;
+font-weight:bold;
+}
+
+.delete:hover{
+text-decoration:underline;
+}
+
+.empty{
+text-align:center;
+padding:30px;
+color:#777;
+}
+
+footer{
+text-align:center;
+margin-top:25px;
+color:#777;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📅 Calendar of Events</h1>
+
+<div class="info">
+
+<div class="today">
+📅 Today : {{ today }}
+</div>
+
+<div class="counter">
+📊 Total Events : {{ total_events }}
+</div>
+
+</div>
+
+<div class="buttons">
+
+<a href="/add" class="btn">
+➕ Add Event
+</a>
+
+<a href="/search" class="btn">
+🔍 Search Event
+</a>
+
+<a href="/calendar" class="btn">
+📆 Calendar
+</a>
+
+<a href="/logout" class="btn">
+🚪 Logout
+</a>
+
+</div>
+
+{% if events %}
+
+{% for date,event_list in events.items() %}
+
+<div class="event-card">
+
+<div class="date">
+📅 {{ date }}
+</div>
+
+<ul>
+
+{% for event in event_list %}
+
+<li>
+
+<span>{{ event }}</span>
+
+<a
+class="delete"
+href="/delete/{{date}}/{{loop.index0}}"
+onclick="return confirm('Are you sure you want to delete this event?')">
+🗑 Delete
+</a>
+
+</li>
+
+{% endfor %}
+
+</ul>
+
+</div>
+
+{% endfor %}
+
+{% else %}
+
+<div class="empty">
+
+<h2>📭 No Events Yet</h2>
+
+<p>
+Click "Add Event" to create your first event.
+</p>
+
+</div>
+
+{% endif %}
+
+<footer>
+Calendar of Events Management System
+</footer>
+
+</div>
+
+</body>
+</html>

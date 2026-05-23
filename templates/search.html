@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Search Events</title>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+font-family:Segoe UI;
+padding:40px;
+}
+
+.container{
+max-width:800px;
+margin:auto;
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+.card{
+background:#f8f9fa;
+padding:20px;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+border:1px solid #ddd;
+}
+
+button{
+margin-top:10px;
+padding:12px 20px;
+background:#4facfe;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+.result{
+background:#eef7ff;
+padding:15px;
+margin-top:10px;
+border-left:5px solid #4facfe;
+border-radius:10px;
+}
+
+.back{
+display:inline-block;
+margin-top:20px;
+background:#4facfe;
+color:white;
+padding:10px 20px;
+text-decoration:none;
+border-radius:10px;
+}
+
+.popup{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.popup-content{
+background:white;
+padding:25px;
+border-radius:15px;
+width:320px;
+text-align:center;
+}
+
+</style>
+
+<script>
+function closePopup(){
+document.getElementById("popup").style.display="none";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>🔍 Search Events</h1>
+
+<div class="card">
+
+<h3>📅 Search by Date</h3>
+
+<form method="POST">
+
+<input type="hidden"
+name="search_type"
+value="date">
+
+<input type="date"
+name="date"
+required>
+
+<button type="submit">
+Search Date
+</button>
+
+</form>
+
+</div>
+
+<div class="card">
+
+<h3>📝 Search by Event Name</h3>
+
+<form method="POST">
+
+<input type="hidden"
+name="search_type"
+value="event">
+
+<input type="text"
+name="event_name"
+placeholder="Enter Event Name"
+required>
+
+<button type="submit">
+Search Event
+</button>
+
+</form>
+
+</div>
+
+{% if results %}
+
+<h2>Results</h2>
+
+{% for item in results %}
+
+<div class="result">
+
+<strong>
+📅 {{ item.date }}
+</strong>
+
+<br><br>
+
+{{ item.event }}
+
+</div>
+
+{% endfor %}
+
+{% elif request.method == "POST" %}
+
+<div id="popup" class="popup">
+
+<div class="popup-content">
+
+<h2>❌ No Events Found</h2>
+
+<p>
+No matching events were found.
+</p>
+
+<button onclick="closePopup()">
+OK
+</button>
+
+</div>
+
+</div>
+
+{% endif %}
+
+<a href="/" class="back">
+⬅ Back to Home
+</a>
+
+</div>
+
+</body>
+</html>

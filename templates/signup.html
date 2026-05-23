@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Sign Up</title>
+
+<style>
+
+body{
+background:linear-gradient(135deg,#4facfe,#00f2fe);
+font-family:Segoe UI;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+}
+
+.card{
+background:white;
+padding:30px;
+width:450px;
+border-radius:20px;
+box-shadow:0 10px 25px rgba(0,0,0,.15);
+}
+
+h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+border:1px solid #ddd;
+box-sizing:border-box;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#4facfe;
+color:white;
+border:none;
+border-radius:10px;
+cursor:pointer;
+}
+
+button:hover{
+background:#2c8ef4;
+}
+
+.error{
+color:red;
+text-align:center;
+margin-top:10px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h2>📝 Create Account</h2>
+
+<form method="POST">
+
+<input
+type="text"
+name="username"
+placeholder="Username"
+required>
+
+<input
+type="password"
+name="password"
+placeholder="Password"
+minlength="8"
+required>
+
+<input
+type="text"
+name="question"
+placeholder="Security Question"
+required>
+
+<input
+type="text"
+name="answer"
+placeholder="Security Answer"
+required>
+
+<button type="submit">
+Create Account
+</button>
+
+</form>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<p style="text-align:center;margin-top:15px;">
+<a href="/login">Back to Login</a>
+</p>
+
+</div>
+
+</body>
+</html>
